@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Task Manager</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+  <div id="app">
+    <!-- Auth Section -->
+    <div id="authSection" class="container">
+      <h1>Task Manager</h1>
+      <div class="auth-box">
+        <div id="loginForm" class="form-container">
+          <h2>Login</h2>
+          <input type="email" id="loginEmail" placeholder="Email" required>
+          <input type="password" id="loginPassword" placeholder="Password" required>
+          <button onclick="login()">Login</button>
+          <p>Don't have an account? <a href="#" onclick="toggleForm()">Register</a></p>
+        </div>
+
+        <div id="registerForm" class="form-container" style="display: none;">
+          <h2>Register</h2>
+          <input type="text" id="registerName" placeholder="Full Name" required>
+          <input type="email" id="registerEmail" placeholder="Email" required>
+          <input type="password" id="registerPassword" placeholder="Password (min 6 chars)" required>
+          <button onclick="register()">Register</button>
+          <p>Already have an account? <a href="#" onclick="toggleForm()">Login</a></p>
+        </div>
+
+        <div id="authMessage" class="message"></div>
+      </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboardSection" class="container" style="display: none;">
+      <header class="header">
+        <h1>My Tasks</h1>
+        <div class="user-info">
+          <span id="userName"></span>
+          <button onclick="logout()" class="logout-btn">Logout</button>
+        </div>
+      </header>
+
+      <div class="dashboard">
+        <div class="create-task">
+          <h3>Add New Task</h3>
+          <input type="text" id="taskTitle" placeholder="Task title" maxlength="100">
+          <textarea id="taskDesc" placeholder="Description (optional)" maxlength="500" rows="3"></textarea>
+          <div class="priority-select">
+            <label>Priority:</label>
+            <select id="taskPriority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <button onclick="createTask()" class="btn-create">Create Task</button>
+          <div id="createMessage" class="message"></div>
+        </div>
+
+        <div class="tasks-list">
+          <h3>Tasks</h3>
+          <div id="tasksList" class="tasks-container">
+            <p class="loading">Loading tasks...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Task Edit Modal -->
+    <div id="editModal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <span class="close" onclick="closeEditModal()">&times;</span>
+        <h2>Edit Task</h2>
+        <input type="text" id="editTaskTitle" placeholder="Title" maxlength="100">
+        <textarea id="editTaskDesc" placeholder="Description" maxlength="500" rows="3"></textarea>
+        <div class="status-select">
+          <label>Status:</label>
+          <select id="editTaskStatus">
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div class="priority-select">
+          <label>Priority:</label>
+          <select id="editTaskPriority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <button onclick="updateTask()" class="btn-update">Update</button>
+        <button onclick="closeEditModal()" class="btn-cancel">Cancel</button>
+        <div id="editMessage" class="message"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
